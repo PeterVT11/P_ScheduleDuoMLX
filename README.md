@@ -34,6 +34,7 @@ Questions / suggestions / praise / ...
 **Ver.: 0.25** 16.12.2026  Vorschlag (noch nicht auf Hardware geprüft): Schaltlogik läuft in loop() für alle Plattformen (ESP32 über MLLMainLoop im selben Thread wie Update()). loop2() wird nicht implementiert. delay(5) entfällt. ToDoCnt zählt nur LED's im Zielzustand.
 **Ver.: 0.26** 17.12.2026  Vorschlag (noch nicht auf Hardware geprüft): Neustart schaltet sofort (SwitchValA/B = MyAktTime() statt MyAktTime() + 1u, der exakte Vergleich wurde bei Zeitsprüngen übersprungen).
 **Ver.: 0.27** 17.12.2026  Vorschlag (noch nicht auf Hardware geprüft): Schaltzeiten A und B gelten als erreicht, wenn sie seit dem letzten Tick überschritten wurden (statt exaktem Vergleich).
+**Ver.: 0.28** 20.12.2026  Fehler in MobaLedLib.properties: '"simulator": true,' fehlte.
 
 
 
