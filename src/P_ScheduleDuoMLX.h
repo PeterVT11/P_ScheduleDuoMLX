@@ -65,6 +65,7 @@ V 0.26  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 V 0.27  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 					Schaltzeit A und B gelten als erreicht, wenn sie seit dem letzten Tick überschritten wurden (TimeReached).
 					Vorher exakter Vergleich: springt MyAktTime über die Schaltzeit, wurde sie übersprungen.
+V 0.28  20.12.2026  Fehler in MobaLedLIb.properties: '"simulator": true' fehlte.					
 					
 ToDo:
 
@@ -73,7 +74,7 @@ ToDo:
 */
 
 #ifdef _PeterDebug
-#define MyProgDuo_MSG "0.27"  // Debugausgabe der Version
+#define MyProgDuo_MSG "0.28"  // Debugausgabe der Version
 #endif
 
 /*
