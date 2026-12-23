@@ -65,7 +65,6 @@ V 0.26  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 V 0.27  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 					Schaltzeit A und B gelten als erreicht, wenn sie seit dem letzten Tick überschritten wurden (TimeReached).
 					Vorher exakter Vergleich: springt MyAktTime über die Schaltzeit, wurde sie übersprungen.
-					
 V 0.28  22.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 					setup() setzt den Merker für die Zeitrechnung zurück (Neustart im Simulator).
 ToDo:
