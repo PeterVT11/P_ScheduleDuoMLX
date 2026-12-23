@@ -65,8 +65,9 @@ V 0.26  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 V 0.27  17.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
 					Schaltzeit A und B gelten als erreicht, wenn sie seit dem letzten Tick überschritten wurden (TimeReached).
 					Vorher exakter Vergleich: springt MyAktTime über die Schaltzeit, wurde sie übersprungen.
-V 0.28  20.12.2026  Fehler in MobaLedLIb.properties: '"simulator": true' fehlte.					
 					
+V 0.28  22.12.2026	Vorschlag Jürgen (Jueff), noch nicht auf Hardware geprüft:
+					setup() setzt den Merker für die Zeitrechnung zurück (Neustart im Simulator).
 ToDo:
 
 				
@@ -328,12 +329,17 @@ P_ScheduleDuoExtension(inch_t dstVar1, inch_t dstVarN, inch_t enableCh,
     return val;
   }
 
+  static bool& Gestartet()	// V0.28: setup() setzt den Merker zurück
+  {
+    static bool val = false;
+    return val;
+  }
+
   static void SetAktTime(uint16_t neu)
   {
-    static bool gestartet = false;
-    if (!gestartet)
+    if (!Gestartet())	// V0.28
     {
-      gestartet = true;
+      Gestartet() = true;	// V0.28
       MyAktTime() = neu;
       PrevAktTime() = neu;
       return;
@@ -763,6 +769,7 @@ static void Proc_ScheduleMyTime(MobaLedLib_C&)
 	{
 	bool bFehlerHeader = false;
    	uint8_t nErg = 0u;
+	Gestartet() = false;	// V0.28
 	
 #ifdef _PeterDebug
 	flagMitternacht() = 0;
